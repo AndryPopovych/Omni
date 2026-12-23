@@ -1,23 +1,101 @@
-/* src/theme.css */
+/* src/theme.css
+ *
+ * Єдине джерело дизайн-токенів. Компоненти використовують лише ці змінні;
+ * теми перевизначають тільки значення — без !important і без стилів компонентів.
+ *
+ * Акцентні поверхні пишуться як  background-color: var(--tile, var(--accent));
+ *   Default:   --tile не визначено → береться акцент елемента.
+ *   Minimal:   --tile = нейтральна поверхня → кольори зникають.
+ * Маркер активного стану (.neo-marker) бере --marker-lock (мінімалістичні теми),
+ * інакше --marker-color елемента, інакше --marker.
+ */
 
-:root {
-    --bg-main: #FAF6F0;
-    --border-main: #000000;
-    --text-main: #000000;
+:root,
+[data-theme='default'] {
+    /* Палітра акцентів (з референсу; усі ≥6:1 з #111) */
+    --accent-yellow: #FFE11B;
+    --accent-amber: #FFB703;
+    --accent-red: #FF5A5A;
+    --accent-sky: #79D2E6;
+    --accent-green: #6CC24A;
+    --accent-teal: #4CC9A6;
+    --accent-blue: #7C8CFF;
+    --accent-pink: #FF9AC8;
+    --accent-primary: var(--accent-yellow);
+    --accent-danger: var(--accent-red);
+
+    /* Поверхні й текст */
+    --bg-main: #FDF3EA;
+    --surface: #FFFBF5;
+    --surface-sunken: #FFFFFF;
+    --surface-hover: #F5E8DA;
+    --text-main: #111111;
+    --text-muted: #5A5249;
+    --text-placeholder: #7A7168;
+    --border-main: #111111;
+    --shadow-color: #111111;
+    --overlay-bg: rgba(17, 17, 17, 0.55);
+    --marker: var(--accent-primary);
+
+    /* Рамки, тіні (без блюру), радіуси */
+    --bw: 2px;
+    --bw-strong: 3px;
+    --shadow-lg: 6px 6px 0 var(--shadow-color);
+    --shadow-md: 4px 4px 0 var(--shadow-color);
+    --shadow-sm: 2px 2px 0 var(--shadow-color);
+    --shadow-pressed: 1px 1px 0 var(--shadow-color);
+    --press-offset: translate(2px, 2px);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 6px;
+    --radius-pill: 999px;
+
+    /* Фон-патерн: світлий у колонці, щільніший на полях десктопа */
+    --pattern-dot: rgba(17, 17, 17, 0.07);
+    --pattern-size: 22px;
+    --desk-bg: var(--accent-amber);
+    --desk-dot: rgba(17, 17, 17, 0.35);
+    --desk-dot-size: 24px;
+
+    /* Viewport Telegram (змінні створює viewport.bindCssVars() у src/init.ts) */
+    --app-height: var(--tg-viewport-stable-height, 100dvh);
+    --safe-top: calc(var(--tg-viewport-safe-area-inset-top, 0px) + var(--tg-viewport-content-safe-area-inset-top, 0px));
+    --safe-bottom: calc(var(--tg-viewport-safe-area-inset-bottom, 0px) + var(--tg-viewport-content-safe-area-inset-bottom, 0px));
+
+    --select-arrow: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
 }
 
 [data-theme='white-min'] {
     --bg-main: #FFFFFF;
-    --border-main: #000000;
-    --text-main: #000000;
+    --surface: #FFFFFF;
+    --surface-sunken: #F6F6F6;
+    --surface-hover: #F0F0F0;
+    --text-muted: #555555;
+    --text-placeholder: #707070;
+    --tile: var(--surface);
+    --marker-lock: #D9D9D9;
+    --pattern-dot: rgba(17, 17, 17, 0.05);
+    --desk-bg: #F2F2F2;
+    --desk-dot: rgba(17, 17, 17, 0.18);
 }
 
 [data-theme='dark-min'] {
-    --bg-main: #1A1A1A;
-    /* Темно-сірий фон, щоб чорні тіні було видно */
-    --border-main: #FFFFFF;
-    /* Білі контури */
-    --text-main: #FFFFFF;
+    --bg-main: #0B0B0B;
+    --surface: #1C1C1C;
+    --surface-sunken: #111111;
+    --surface-hover: #262626;
+    --text-main: #F5F5F5;
+    --text-muted: #B8B8B8;
+    --text-placeholder: #8F8F8F;
+    --border-main: #F5F5F5;
+    --shadow-color: #F5F5F5;
+    --overlay-bg: rgba(0, 0, 0, 0.7);
+    --tile: var(--surface);
+    --marker-lock: #4A4A4A;
+    --pattern-dot: rgba(255, 255, 255, 0.06);
+    --desk-bg: #000000;
+    --desk-dot: rgba(255, 255, 255, 0.12);
+    --select-arrow: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23F5F5F5%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
 }
 
 body {
@@ -26,143 +104,9 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* =========================================
-   DARK MINIMALISM: ІНВЕРСІЯ ЛІНІЙ ТА ТЕКСТУ
-   ========================================= */
-[data-theme='dark-min'] *,
-[data-theme='white-min'] * {
-    border-color: var(--border-main) !important;
-}
-
-[data-theme='dark-min'] h1,
-[data-theme='dark-min'] h2,
-[data-theme='dark-min'] h3,
-[data-theme='dark-min'] p,
-[data-theme='dark-min'] span,
-[data-theme='dark-min'] a,
-[data-theme='dark-min'] div:not(.color-swatch),
-[data-theme='dark-min'] button,
-[data-theme='dark-min'] input,
-[data-theme='dark-min'] select {
-    color: var(--text-main) !important;
-}
-
-[data-theme='white-min'] h1,
-[data-theme='white-min'] h2,
-[data-theme='white-min'] h3,
-[data-theme='white-min'] p,
-[data-theme='white-min'] span,
-[data-theme='white-min'] a,
-[data-theme='white-min'] div:not(.color-swatch),
-[data-theme='white-min'] button,
-[data-theme='white-min'] input,
-[data-theme='white-min'] select {
-    color: var(--text-main) !important;
-}
-
-/* Затемнення фону модалок */
-[data-theme='dark-min'] .neo-modal-overlay {
-    background-color: rgba(255, 255, 255, 0.15) !important;
-}
-
-[data-theme='white-min'] .neo-modal-overlay {
-    background-color: rgba(0, 0, 0, 0.6) !important;
-}
-
-
-/* =========================================
-   ВИДАЛЕННЯ КОЛЬОРІВ ДЛЯ МІНІМАЛІСТИЧНИХ ТЕМ
-   ========================================= */
-
-/* White Minimalism */
-[data-theme='white-min'] [style*="background-color"]:not(.color-swatch),
-[data-theme='white-min'] .neo-btn,
-[data-theme='white-min'] .neo-btn-tool,
-[data-theme='white-min'] .neo-btn-icon,
-[data-theme='white-min'] .neo-btn-back,
-[data-theme='white-min'] .neo-input,
-[data-theme='white-min'] .neo-select,
-[data-theme='white-min'] .neo-modal {
-    background-color: #FFFFFF !important;
-}
-
-/* Dark Minimalism */
-[data-theme='dark-min'] [style*="background-color"]:not(.color-swatch),
-[data-theme='dark-min'] .neo-btn,
-[data-theme='dark-min'] .neo-btn-tool,
-[data-theme='dark-min'] .neo-btn-icon,
-[data-theme='dark-min'] .neo-btn-back,
-[data-theme='dark-min'] .neo-input,
-[data-theme='dark-min'] .neo-select,
-[data-theme='dark-min'] .neo-modal {
-    background-color: #000000 !important;
-    /* Чорні елементи на темно-сірому фоні */
-}
-
-
-/* =========================================
-   ПЕРЕФАРБУВАННЯ ТІНЕЙ
-   ========================================= */
-/* Dark Minimalism */
-[data-theme='dark-min'] .neo-btn,
-[data-theme='dark-min'] .neo-btn-tool,
-[data-theme='dark-min'] .neo-btn-icon,
-[data-theme='dark-min'] .neo-btn-back,
-[data-theme='dark-min'] .neo-modal,
-[data-theme='dark-min'] .category-card,
-[data-theme='dark-min'] .section-cat-btn,
-[data-theme='dark-min'] .save-option-btn,
-[data-theme='dark-min'] .neo-tool-card,
-[data-theme='dark-min'] .neo-input,
-[data-theme='dark-min'] .neo-select,
-[data-theme='dark-min'] .omni-grid-cell>div,
-[data-theme='dark-min'] .theme-btn {
-    box-shadow: 4px 4px 0px var(--border-main) !important;
-}
-
-[data-theme='dark-min'] .neo-btn:active,
-[data-theme='dark-min'] .neo-btn-tool:active,
-[data-theme='dark-min'] .neo-btn-icon:active,
-[data-theme='dark-min'] .neo-btn-back:active,
-[data-theme='dark-min'] .category-card:active,
-[data-theme='dark-min'] .section-cat-btn:active,
-[data-theme='dark-min'] .save-option-btn:active,
-[data-theme='dark-min'] .omni-grid-cell>div:active,
-[data-theme='dark-min'] .theme-btn:active {
-    box-shadow: 1px 1px 0px var(--border-main) !important;
-}
-
-/* White Minimalism (гарантуємо чорні тіні) */
-[data-theme='white-min'] .neo-btn,
-[data-theme='white-min'] .neo-btn-tool,
-[data-theme='white-min'] .neo-btn-icon,
-[data-theme='white-min'] .neo-btn-back,
-[data-theme='white-min'] .neo-modal,
-[data-theme='white-min'] .category-card,
-[data-theme='white-min'] .section-cat-btn,
-[data-theme='white-min'] .save-option-btn,
-[data-theme='white-min'] .neo-tool-card,
-[data-theme='white-min'] .neo-input,
-[data-theme='white-min'] .neo-select,
-[data-theme='white-min'] .omni-grid-cell>div,
-[data-theme='white-min'] .theme-btn {
-    box-shadow: 4px 4px 0px var(--border-main) !important;
-}
-
-[data-theme='white-min'] .neo-btn:active,
-[data-theme='white-min'] .neo-btn-tool:active,
-[data-theme='white-min'] .neo-btn-icon:active,
-[data-theme='white-min'] .neo-btn-back:active,
-[data-theme='white-min'] .category-card:active,
-[data-theme='white-min'] .section-cat-btn:active,
-[data-theme='white-min'] .save-option-btn:active,
-[data-theme='white-min'] .omni-grid-cell>div:active,
-[data-theme='white-min'] .theme-btn:active {
-    box-shadow: 1px 1px 0px var(--border-main) !important;
-}
-
-/* Фікс для активної кнопки в налаштуваннях (щоб не пропадала рамка) */
-[data-theme='dark-min'] .theme-btn.active,
-[data-theme='white-min'] .theme-btn.active {
-    border-width: 4px !important;
+/* Корінь застосунку (AppRoot з telegram-ui ставить color з теми Telegram —
+ * перекриваємо його токеном, щоб текст не залежав від теми клієнта). */
+.omni-root {
+    color: var(--text-main);
+    font-family: var(--font-main);
 }

@@ -1,3 +1,4 @@
+/* Плитка розділу на головній: самостійна картка → середня тінь */
 .menu-card {
     display: flex;
     flex-direction: column;
@@ -5,17 +6,21 @@
     justify-content: center;
     aspect-ratio: 1 / 1;
     width: 100%;
-    border: 3px solid #000000;
-    box-shadow: 4px 4px 0px #000000;
-    cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
     padding: 12px;
     box-sizing: border-box;
+    background-color: var(--tile, var(--accent));
+    color: var(--text-main);
+    font-family: var(--font-main);
+    border: var(--bw) solid var(--border-main);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .menu-card:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0px #000000;
+    transform: var(--press-offset);
+    box-shadow: var(--shadow-pressed);
 }
 
 .menu-card__icon {
@@ -29,10 +34,5 @@
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #000000;
-}
-
-.neo-menu-card h2,
-.neo-menu-card span {
-    color: inherit;
+    color: var(--text-main);
 }

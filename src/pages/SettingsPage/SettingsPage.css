@@ -1,80 +1,44 @@
-.settings-page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    border-left: 3px solid var(--border-main);
-    border-right: 3px solid var(--border-main);
-    max-width: 480px;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
-
-.settings-content {
-    padding: 24px 20px;
-}
-
-.settings-section h2 {
-    margin: 0 0 8px 0;
-    font-size: 24px;
+.settings-title {
+    margin: 0 0 6px 0;
+    font-size: 22px;
     font-weight: 900;
     text-transform: uppercase;
+    color: var(--text-main);
 }
 
 .settings-desc {
-    margin: 0 0 20px 0;
-    font-size: 14px;
+    margin: 0 0 18px 0;
+    font-size: 13px;
     font-weight: bold;
+    color: var(--text-muted);
 }
 
-.theme-options {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+.theme-check {
+    flex: none;
+    font-size: 18px;
 }
 
-.theme-btn {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
-    font-family: var(--font-main);
-    font-size: 16px;
-    font-weight: 900;
-    background-color: #fff;
-    border: 3px solid var(--border-main);
-    box-shadow: 4px 4px 0px var(--border-main);
-    cursor: pointer;
-    transition: transform 0.1s, box-shadow 0.1s;
-}
-
-.theme-btn:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0px var(--border-main);
-}
-
-.theme-btn.active {
-    border: 4px solid var(--border-main);
-    background-color: #A6FF4D;
-    /* В темах мінімалізму цей колір сам зникне */
-}
-
-/* Кольорові квадратики для прев'ю теми */
+/* Прев'ю тем — ілюстрації конкретних тем, тому кольори тут навмисно літеральні
+ * і не залежать від активної теми. */
 .theme-preview {
-    width: 32px;
-    height: 32px;
-    border: 3px solid #000;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: var(--bw) solid var(--border-main);
+    border-radius: var(--radius-sm);
 }
 
 .default-preview {
-    background-color: #2BD2FF;
+    background-color: #FDF3EA;
+    background-image: linear-gradient(135deg, #FFE11B 50%, #FDF3EA 50%);
 }
 
 .white-preview {
-    background-color: #FFF;
-    border-color: #000;
+    background-color: #FFFFFF;
+    border-color: #111111;
 }
 
 .dark-preview {
-    background-color: #000;
-    border-color: #FFF;
+    background-color: #0B0B0B;
+    border-color: #F5F5F5;
 }

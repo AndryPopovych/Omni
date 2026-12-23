@@ -9,6 +9,7 @@ import {
   emitEvent,
   miniApp,
   backButton,
+  type EventPayload,
 } from '@tma.js/sdk-react';
 
 /**
@@ -37,18 +38,17 @@ export async function init(options: {
     mockTelegramEnv({
       onEvent(event, next) {
         if (event.name === 'web_app_request_theme') {
-          // Використовуємо any, щоб уникнути конфлікту між camelCase та snake_case
-          let tp: any = {}; 
-          
+          // Обидва джерела повертають ThemeParams у форматі Bridge (snake_case),
+          // тож тип payload-а події перевіряється компілятором.
+          let tp: EventPayload<'theme_changed'>['theme_params'];
+
           if (firstThemeSent) {
             tp = themeParams.state();
           } else {
             firstThemeSent = true;
-            // Спроба отримати параметри з лаунч-параметрів або порожній об'єкт
             tp = retrieveLaunchParams().tgWebAppThemeParams || {};
           }
-          
-          // emitEvent очікує формат Bridge (snake_case), тому ми просто передаємо об'єкт як any
+
           return emitEvent('theme_changed', { theme_params: tp });
         }
 

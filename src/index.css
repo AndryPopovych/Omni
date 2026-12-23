@@ -1,72 +1,91 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=VT323&display=swap');
 
 :root {
-  --bg-main: #FAF6F0;
   --font-main: 'Space Mono', monospace;
   --font-logo: 'VT323', monospace;
 }
 
+/* Кольори body задаються токенами в theme.css */
 body {
-  background-color: var(--bg-main) !important;
-  color: #000000 !important;
-  font-family: var(--font-main) !important;
+  font-family: var(--font-main);
   margin: 0;
   padding: 0;
 }
 
-/* Контейнер головної сторінки */
-.omni-home {
+/* =========================================
+   КОЛОНКА ЗАСТОСУНКУ (спільна для всіх сторінок)
+   Мобільний / Telegram: на весь екран, світлий низькоконтрастний растр.
+   ========================================= */
+.app-page {
   max-width: 480px;
   margin: 0 auto;
-  min-height: 100vh;
+  min-height: var(--app-height);
   display: flex;
   flex-direction: column;
-  border-left: 3px solid #000;
-  border-right: 3px solid #000;
-  background-color: var(--bg-main);
   box-sizing: border-box;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(var(--pattern-dot) 1px, transparent 1.5px);
+  background-size: var(--pattern-size) var(--pattern-size);
+  background-position: center top;
 }
 
+/* Вміст сторінки під шапкою */
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px calc(28px + var(--safe-bottom));
+}
+
+/* Десктоп: щільніший растр на полях і колонка як «телефон» */
+@media (min-width: 560px) {
+  body {
+    background-color: var(--desk-bg);
+    background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 2px);
+    background-size: var(--desk-dot-size) var(--desk-dot-size);
+  }
+
+  .app-page {
+    margin: 24px auto;
+    min-height: calc(var(--app-height) - 48px);
+    border: var(--bw-strong) solid var(--border-main);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: clip;
+  }
+}
+
+/* =========================================
+   ГОЛОВНА
+   ========================================= */
 .omni-header {
   text-align: center;
-  padding: 16px;
-  border-bottom: 3px solid #000;
-  background-color: var(--bg-main);
+  padding: calc(18px + var(--safe-top)) 16px 18px;
+  border-bottom: var(--bw-strong) solid var(--border-main);
+  background-color: var(--surface);
 }
 
 .omni-date {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #333333;
+  color: var(--text-muted);
   text-transform: uppercase;
   display: block;
 }
 
 .omni-logo {
   font-family: var(--font-logo);
-  font-size: 42px;
-  margin: 4px 0 0 0;
+  font-size: 46px;
+  font-weight: normal;
+  margin: 6px 0 0 0;
   letter-spacing: 3px;
   line-height: 1;
-  color: #000000;
+  color: var(--text-main);
 }
 
-/* Сітка з лініями між клітинками як у Figma */
 .omni-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  flex-grow: 1;
-}
-
-.omni-grid-cell {
-  padding: 16px;
-  border-bottom: 3px solid #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-.omni-grid-cell:nth-child(odd) {
-  border-right: 3px solid #000;
+  gap: 14px;
+  padding: 18px 16px calc(28px + var(--safe-bottom));
 }

@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="theme-color" content="#000000"/>
     <title>Telegram Mini App</title>
+    <script>
+      // Застосовуємо збережену тему до першого кадру, щоб не було миготіння теми
+      // за замовчуванням. Ключ і формат — як у src/store/themeStore.ts (THEME_STORAGE_KEY).
+      // Далі тему веде initTheme() з того ж стору.
+      (function () {
+        try {
+          var raw = localStorage.getItem('omni-theme-storage');
+          var theme = raw ? JSON.parse(raw).state.theme : null;
+          if (theme === 'default' || theme === 'white-min' || theme === 'dark-min') {
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        } catch (e) { /* пошкоджене або недоступне сховище — лишається тема за замовчуванням */ }
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

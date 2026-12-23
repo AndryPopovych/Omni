@@ -1,4 +1,4 @@
-import { ToolItemProps } from '../components/ToolCard/ToolCard';
+import type { Tool } from '@/types/tool.ts';
 
 export interface SectionCategory {
   id: string;
@@ -10,16 +10,16 @@ export interface SectionData {
   title: string;
   bgColor: string;
   categories: SectionCategory[];
-  tools: Record<string, ToolItemProps[]>;
+  tools: Record<string, Tool[]>;
 }
 
 export const appData: Record<string, SectionData> = {
   ALL: {
     title: '◎ ALL TOOLS',
-    bgColor: '#FF4D4D',
+    bgColor: '#FF5A5A',
     categories: [
-      { id: 'top', name: 'TOP RATED', color: '#FF4D4D' },
-      { id: 'new', name: 'NEW ARRIVALS', color: '#4DFFB8' },
+      { id: 'top', name: 'TOP RATED', color: '#FF5A5A' },
+      { id: 'new', name: 'NEW ARRIVALS', color: '#4CC9A6' },
     ],
     tools: {
       top: [
@@ -31,10 +31,10 @@ export const appData: Record<string, SectionData> = {
   },
   AI: {
     title: '⊕ AI TOOLS',
-    bgColor: '#4DFFB8',
+    bgColor: '#4CC9A6',
     categories: [
-      { id: 'text', name: 'TEXT & WRITING', color: '#4DFFB8' },
-      { id: 'image', name: 'IMAGE & PHOTO', color: '#FFA64D' },
+      { id: 'text', name: 'TEXT & WRITING', color: '#4CC9A6' },
+      { id: 'image', name: 'IMAGE & PHOTO', color: '#FFB703' },
     ],
     tools: {
       text: [
@@ -48,10 +48,10 @@ export const appData: Record<string, SectionData> = {
   },
   DEV: {
     title: '© DEV TOOLS',
-    bgColor: '#7A4DFF',
+    bgColor: '#7C8CFF',
     categories: [
-      { id: 'frontend', name: 'FRONTEND', color: '#2BD2FF' },
-      { id: 'backend', name: 'BACKEND', color: '#7A4DFF' },
+      { id: 'frontend', name: 'FRONTEND', color: '#79D2E6' },
+      { id: 'backend', name: 'BACKEND', color: '#7C8CFF' },
     ],
     tools: {
       frontend: [
@@ -65,10 +65,10 @@ export const appData: Record<string, SectionData> = {
   },
   DESIGN: {
     title: '▣ DESIGN',
-    bgColor: '#FFA64D',
+    bgColor: '#FFB703',
     categories: [
-      { id: 'ui', name: 'UI & UX', color: '#FFA64D' },
-      { id: 'colors', name: 'COLORS & FONTS', color: '#FF4DF0' },
+      { id: 'ui', name: 'UI & UX', color: '#FFB703' },
+      { id: 'colors', name: 'COLORS & FONTS', color: '#FF9AC8' },
     ],
     tools: {
       ui: [
@@ -81,10 +81,10 @@ export const appData: Record<string, SectionData> = {
   },
   FILES: {
     title: '⊞ FILES',
-    bgColor: '#FFFF4D',
+    bgColor: '#FFE11B',
     categories: [
-      { id: 'storage', name: 'CLOUD STORAGE', color: '#2BD2FF' },
-      { id: 'convert', name: 'CONVERTERS', color: '#FFFF4D' },
+      { id: 'storage', name: 'CLOUD STORAGE', color: '#79D2E6' },
+      { id: 'convert', name: 'CONVERTERS', color: '#FFE11B' },
     ],
     tools: {
       storage: [
@@ -97,10 +97,10 @@ export const appData: Record<string, SectionData> = {
   },
   GAMES: {
     title: '◇ GAMES',
-    bgColor: '#FF4DF0',
+    bgColor: '#FF9AC8',
     categories: [
-      { id: 'engines', name: 'GAME ENGINES', color: '#FF4DF0' },
-      { id: 'assets', name: 'ASSETS & 3D', color: '#4DFFB8' },
+      { id: 'engines', name: 'GAME ENGINES', color: '#FF9AC8' },
+      { id: 'assets', name: 'ASSETS & 3D', color: '#4CC9A6' },
     ],
     tools: {
       engines: [

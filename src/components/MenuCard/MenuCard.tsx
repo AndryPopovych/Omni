@@ -1,4 +1,6 @@
 import { ReactNode, FC } from 'react';
+import { accentVar } from '@/theme/accents.ts';
+
 import './MenuCard.css';
 
 export interface MenuCardProps {
@@ -13,7 +15,7 @@ export const MenuCard: FC<MenuCardProps> = ({ title, color, icon, onClick }) => 
     <button
       type="button"
       onClick={onClick}
-      style={{ backgroundColor: color }}
+      style={{ '--accent': accentVar(color) }}
       className="menu-card"
     >
       <div className="menu-card__icon">{icon}</div>

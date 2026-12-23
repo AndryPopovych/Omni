@@ -1,0 +1,33 @@
+.neo-input,
+.neo-select {
+    padding: 12px;
+    border: var(--bw) solid var(--border-main);
+    border-radius: var(--radius-md);
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: bold;
+    background-color: var(--surface-sunken);
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.neo-input::placeholder {
+    color: var(--text-placeholder);
+}
+
+/* Фокус — контурне кільце кольору маркера, без тіні */
+.neo-input:focus,
+.neo-select:focus {
+    outline: 3px solid var(--marker-lock, var(--marker));
+    outline-offset: 2px;
+}
+
+.neo-select {
+    cursor: pointer;
+    appearance: none;
+    /* стрілка залежить від теми — див. --select-arrow у theme.css */
+    background-image: var(--select-arrow);
+    background-repeat: no-repeat;
+    background-position: right 12px top 50%;
+    background-size: 12px auto;
+}

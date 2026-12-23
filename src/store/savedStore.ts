@@ -1,25 +1,26 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export interface ToolItem {
-  id: string;
-  title: string;
-  url: string;
-  description?: string;
-}
+import type { Tool } from '@/types/tool.ts';
 
+// Структура цього стану зберігається в localStorage під ключем `omni-saved-storage`.
+// Змінювати поля SavedCategory / Tool можна лише разом із `version` + `migrate`.
 export interface SavedCategory {
   id: string;
   name: string;
   color: string;
-  items: ToolItem[];
+  items: Tool[];
 }
 
 interface SavedStore {
   categories: SavedCategory[];
-  addCategory: (name: string, color: string, id?: string) => void; // <--- Додали необов'язковий id
-  removeCategory: (categoryId: string) => void; // <--- НОВА ФУНКЦІЯ
-  saveToolToCategory: (categoryId: string, tool: ToolItem) => void;
+  /** Створює порожню категорію і повертає її id. */
+  addCategory: (name: string, color: string) => string;
+  /** Створює категорію одразу з інструментом (одна атомарна зміна стану). */
+  addCategoryWithTool: (name: string, color: string, tool: Tool) => string;
+  removeCategory: (categoryId: string) => void;
+  /** Додає інструмент у категорію; повторне збереження того самого id ігнорується. */
+  saveToolToCategory: (categoryId: string, tool: Tool) => void;
   removeToolFromCategory: (categoryId: string, toolId: string) => void;
 }
 
@@ -27,18 +28,23 @@ export const useSavedStore = create<SavedStore>()(
   persist(
     (set) => ({
       categories: [
-        { id: '1', name: 'NEURAL NETWORKS', color: '#4DFFB8', items: [] },
-        { id: '2', name: 'UI INSPIRATION', color: '#FFA64D', items: [] },
+        { id: '1', name: 'NEURAL NETWORKS', color: '#4CC9A6', items: [] },
+        { id: '2', name: 'UI INSPIRATION', color: '#FFB703', items: [] },
       ],
-      // Якщо id передано - використовуємо його, інакше генеруємо новий
-      addCategory: (name, color, id) =>
+      addCategory: (name, color) => {
+        const id = crypto.randomUUID();
         set((state) => ({
-          categories: [
-            ...state.categories,
-            { id: id || crypto.randomUUID(), name, color, items: [] },
-          ],
-        })),
-      // <--- ФУНКЦІЯ ВИДАЛЕННЯ КАТЕГОРІЇ
+          categories: [...state.categories, { id, name, color, items: [] }],
+        }));
+        return id;
+      },
+      addCategoryWithTool: (name, color, tool) => {
+        const id = crypto.randomUUID();
+        set((state) => ({
+          categories: [...state.categories, { id, name, color, items: [tool] }],
+        }));
+        return id;
+      },
       removeCategory: (categoryId) =>
         set((state) => ({
           categories: state.categories.filter((cat) => cat.id !== categoryId),
@@ -46,9 +52,9 @@ export const useSavedStore = create<SavedStore>()(
       saveToolToCategory: (categoryId, tool) =>
         set((state) => ({
           categories: state.categories.map((cat) =>
-            cat.id === categoryId
+            cat.id === categoryId && !cat.items.some((item) => item.id === tool.id)
               ? { ...cat, items: [...cat.items, tool] }
-              : cat
+              : cat,
           ),
         })),
       removeToolFromCategory: (categoryId, toolId) =>
@@ -56,12 +62,12 @@ export const useSavedStore = create<SavedStore>()(
           categories: state.categories.map((cat) =>
             cat.id === categoryId
               ? { ...cat, items: cat.items.filter((item) => item.id !== toolId) }
-              : cat
+              : cat,
           ),
         })),
     }),
     {
       name: 'omni-saved-storage',
-    }
-  )
+    },
+  ),
 );

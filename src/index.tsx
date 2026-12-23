@@ -8,11 +8,18 @@ import { retrieveLaunchParams } from '@tma.js/sdk-react';
 import { Root } from '@/components/Root.tsx';
 import { EnvUnsupported } from '@/components/EnvUnsupported.tsx';
 import { init } from '@/init.ts';
+import { initTheme } from '@/store/themeStore.ts';
 
+// Токени тем — до решти стилів застосунку.
+import './theme.css';
+import './css/neo.css';
 import './index.css';
 
 // Mock the environment in case, we are outside Telegram.
 import './mockEnv.ts';
+
+// Збережена тема — до першого рендеру, незалежно від маршруту (#/saved, #/settings, …).
+initTheme();
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 

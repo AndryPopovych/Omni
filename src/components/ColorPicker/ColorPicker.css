@@ -1,0 +1,29 @@
+.color-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 8px;
+}
+
+/* Свотчі показують справжній колір за будь-якої теми (без --tile). */
+.color-swatch {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: var(--bw) solid var(--border-main);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+/* Обраний колір — смуга-маркер під свотчем */
+.color-swatch.selected::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: -9px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--text-main);
+}
