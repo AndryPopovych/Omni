@@ -117,8 +117,9 @@
     flex-direction: column;
 }
 
-/* Список у рамці без тіні (усередині модалки) */
+/* Список у рамці без тіні (усередині модалки); власне тло — патерн не просвічує */
 .neo-list.neo-list--framed {
+    background-color: var(--surface);
     border: var(--bw) solid var(--border-main);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -196,7 +197,9 @@
     box-decoration-break: clone;
 }
 
+/* Власне тло: текст не лежить на патерні */
 .empty-state {
+    background-color: var(--surface);
     text-align: center;
     font-weight: bold;
     padding: 24px 16px;

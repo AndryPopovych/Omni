@@ -14,7 +14,9 @@ body {
 
 /* =========================================
    КОЛОНКА ЗАСТОСУНКУ (спільна для всіх сторінок)
-   Мобільний / Telegram: на весь екран, світлий низькоконтрастний растр.
+   Мобільний / Telegram (за замовчуванням): колонка на весь екран — це «полотно»
+   з точками й тонкою сіткою; інтенсивність — токени --pattern-* у theme.css.
+   Патерн видно лише в проміжках між непрозорими шарами (шапка, плитки, панелі).
    ========================================= */
 .app-page {
   max-width: 480px;
@@ -24,13 +26,20 @@ body {
   flex-direction: column;
   box-sizing: border-box;
   background-color: var(--bg-main);
-  background-image: radial-gradient(var(--pattern-dot) 1px, transparent 1.5px);
-  background-size: var(--pattern-size) var(--pattern-size);
+  background-image:
+    radial-gradient(circle, var(--pattern-dot) var(--pattern-dot-r), transparent calc(var(--pattern-dot-r) + 0.7px)),
+    linear-gradient(var(--pattern-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-line) 1px, transparent 1px);
+  background-size:
+    var(--pattern-size) var(--pattern-size),
+    var(--pattern-grid) var(--pattern-grid),
+    var(--pattern-grid) var(--pattern-grid);
   background-position: center top;
 }
 
-/* Вміст сторінки під шапкою */
+/* Вміст сторінки під шапкою (тягнеться до низу колонки — полотно без розривів) */
 .page-content {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -86,6 +95,9 @@ body {
 .omni-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  padding: 18px 16px calc(28px + var(--safe-bottom));
+  align-content: start;
+  /* Проміжки ширші за крок точок (--pattern-size), щоб полотно було видно між плитками */
+  gap: 20px;
+  flex: 1;
+  padding: 20px 18px calc(28px + var(--safe-bottom));
 }
